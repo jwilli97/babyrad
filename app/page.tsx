@@ -1,69 +1,57 @@
-import Image from "next/image";
+import { socials } from "@/lib/site";
+import { unreleasedI } from "@/lib/unreleased";
+import { UnreleasedPlayer } from "./_components/unreleased-player";
 
 export default function Home() {
+  const links = socials.filter((s) => s.href);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="flex min-h-screen flex-col bg-deep">
+      <main className="screen relative flex-[1_0_auto] overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="grid-floor absolute -inset-x-full bottom-0 h-160 opacity-55"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="relative mx-auto max-w-280 px-[clamp(12px,4vw,40px)] pb-[clamp(120px,13vw,170px)]">
+          <div className="relative pt-[clamp(30px,7vw,84px)] pb-[clamp(26px,5vw,60px)] text-center">
+            <div aria-hidden="true" className="flare absolute -inset-x-[20%] top-[54%] h-0.5 opacity-85" />
+            <h1 className="chrome-text relative font-display text-[clamp(2rem,11vw,7.5rem)] leading-none tracking-[0.04em] [filter:drop-shadow(0_3px_0_rgb(0_6_40/0.85))_drop-shadow(0_0_26px_rgb(120_180_255/0.4))]">
+              BABYRAD
+            </h1>
+          </div>
+
+          <UnreleasedPlayer release={unreleasedI} />
         </div>
       </main>
+
+      <footer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 px-[clamp(8px,2.6vw,28px)] pt-3 pb-4 text-[13px] tracking-[0.14em] text-steel uppercase">
+        <span className="flex items-center gap-2.5">
+          <span
+            aria-hidden="true"
+            className="size-2.5 rounded-full bg-led shadow-[0_0_4px_#ff6bd5,0_0_16px_#ff3cc7,inset_0_-2px_2px_rgb(0_0_0/0.35)]"
+          />
+          <span className="micro">BR-01 · Black Ice</span>
+        </span>
+        {links.length > 0 ? (
+          <nav aria-label="Social" className="flex flex-wrap gap-x-5.5">
+            {links.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-2 text-[#bfe6ff] no-underline hover:text-white"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        ) : null}
+        <span className="flex items-center gap-4.5">
+          © babyrad
+          <span aria-hidden="true" className="speaker h-5.5 w-16.5 -skew-x-16" />
+        </span>
+      </footer>
     </div>
   );
 }

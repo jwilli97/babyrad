@@ -1,26 +1,194 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-michroma), sans-serif;
+  --font-pixel: var(--font-press-start), monospace;
+  --font-mono: var(--font-share-tech), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --color-deep: #030618;
+  --color-neon: #6fd3ff;
+  --color-hot: #ff8fe0;
+  --color-led: #ff6bd5;
+  --color-fault: #ffb36b;
+  --color-ice: #e4ecff;
+  --color-frost: #dbe6fb;
+  --color-haze: #b4c6e6;
+  --color-steel: #a3b4c8;
+  --color-dim: #4a5f8f;
+}
+
+@layer components {
+  .chrome-text {
+    background: linear-gradient(180deg, #ffffff 0%, #cbd8ec 38%, #a0b2d0 51%, #eef4ff 62%, #aebfda 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  /* Engraved microtext on the bezel. */
+  .micro {
+    font-family: var(--font-display);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-steel);
+    text-shadow: 0 1px 0 #000;
+  }
+
+  .screen {
+    background: radial-gradient(120% 70% at 50% 0%, #17409c 0%, #08164a 44%, var(--color-deep) 100%);
+  }
+
+  .grid-floor {
+    transform: perspective(300px) rotateX(60deg);
+    transform-origin: bottom;
+    mask-image: linear-gradient(to top, #000 35%, transparent 100%);
+    background-image:
+      repeating-linear-gradient(90deg, var(--color-neon) 0 2px, transparent 2px 60px),
+      repeating-linear-gradient(0deg, var(--color-neon) 0 2px, transparent 2px 60px);
+  }
+
+  /* Anamorphic lens-flare line behind the name. */
+  .flare {
+    background: linear-gradient(90deg, transparent, var(--color-neon) 28%, #ffffff 50%, var(--color-neon) 72%, transparent);
+    box-shadow: 0 0 28px 5px color-mix(in srgb, var(--color-neon) 55%, transparent);
+  }
+
+  .glass {
+    background: linear-gradient(160deg, rgb(160 195 255 / 0.16), rgb(90 130 230 / 0.07) 40%, rgb(8 18 60 / 0.4));
+    border: 1px solid rgb(190 215 255 / 0.4);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.4),
+      0 30px 70px rgb(0 0 12 / 0.55);
+    backdrop-filter: blur(10px);
+  }
+
+  .chrome-frame {
+    background: linear-gradient(135deg, #f4f8fd, #8d9bb0 45%, #e2e9f2 60%, #66748a);
+    box-shadow: 0 10px 30px rgb(0 0 12 / 0.5);
+  }
+
+  /* Round brushed-steel transport keys. */
+  .steel-key {
+    background: radial-gradient(circle at 35% 28%, #ffffff, #b9c5d6 40%, #5d6b82);
+    box-shadow:
+      0 3px 0 #010414,
+      inset 0 0 0 1px rgb(255 255 255 / 0.5);
+  }
+  .neon-key {
+    background: radial-gradient(
+      circle at 35% 28%,
+      #ffffff,
+      var(--color-neon) 45%,
+      color-mix(in srgb, var(--color-neon) 55%, #001040)
+    );
+    box-shadow:
+      0 3px 0 #010414,
+      inset 0 0 0 1px rgb(255 255 255 / 0.6),
+      0 0 22px color-mix(in srgb, var(--color-neon) 45%, transparent);
+  }
+
+  .key {
+    transition:
+      transform 0.06s,
+      filter 0.12s;
+  }
+  .key:hover {
+    filter: brightness(1.15);
+  }
+  .key:active {
+    transform: translateY(2px);
+    filter: brightness(0.85);
+  }
+  .key:focus-visible,
+  .seek:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
+
+  .track-row:hover {
+    box-shadow: inset 3px 0 0 #bcd2ff;
+  }
+
+  .led-fault {
+    background: var(--color-fault);
+  }
+
+  .led-live {
+    background: var(--color-hot);
+    box-shadow: 0 0 10px var(--color-hot);
+  }
+
+  .speaker {
+    background: repeating-linear-gradient(90deg, #020305 0 5px, transparent 5px 12px);
+    filter: drop-shadow(0 1px 0 rgb(255 255 255 / 0.16));
+  }
+
+  /* 24px tall hit area; the visible 4px track is drawn underneath. */
+  .seek {
+    appearance: none;
+    width: 100%;
+    height: 24px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .seek::-webkit-slider-runnable-track {
+    height: 24px;
+    background: transparent;
+  }
+  .seek::-moz-range-track {
+    height: 24px;
+    background: transparent;
+  }
+  .seek::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: 4px;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffffff, #9fb0c8);
+    box-shadow: 0 0 8px rgb(255 255 255 / 0.6);
+  }
+  .seek::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border: 0;
+    border-radius: 50%;
+    background: #e8eef5;
+  }
+  .seek:disabled {
+    cursor: default;
+  }
+  .seek:disabled::-webkit-slider-thumb {
+    opacity: 0;
+  }
+  .seek:disabled::-moz-range-thumb {
+    opacity: 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.2);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq 0.7s steps(4) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-bar {
+    animation: none;
+  }
 }
